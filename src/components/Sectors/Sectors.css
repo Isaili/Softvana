@@ -1,0 +1,207 @@
+/* ───────── Sectores ───────── */
+.sectors-section {
+  padding: clamp(72px, 12vh, 128px) clamp(20px, 8vw, 160px);
+  border-top: 1px solid rgb(120 170 220 / 8%);
+  color: #f5f8fc;
+  background: #02060c;
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+/* Encabezado en dos columnas: título a la izquierda, descripción a la derecha */
+.sectors-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 80px);
+}
+
+.sectors-eyebrow {
+  margin: 0;
+  color: #3fb8f5;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.sectors-title {
+  max-width: 14ch;
+  margin: 16px 0 0;
+  color: #eef3f9;
+  font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.sectors-description {
+  max-width: 30rem;
+  margin: 0;
+  color: #a9b6c8;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
+}
+
+/* ───────── Rejilla de sectores ───────── */
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: clamp(40px, 6vh, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Los sectores son información, no botones: sin borde marcado ni efecto de clic */
+.sector {
+  --tone: #4f8ff7;
+
+  padding: 24px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgb(255 255 255 / 3.5%), rgb(255 255 255 / 1.5%));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 5%);
+}
+
+.sector-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 16px;
+  /* Halo del color del sector detrás del ícono 3D */
+  background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--tone) 28%, transparent), transparent 70%);
+}
+
+.sector-icon img {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 45%));
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pequeño movimiento del ícono al pasar el mouse por el sector */
+.sector:hover .sector-icon img {
+  transform: translateY(-4px) rotate(-4deg) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sector-icon img {
+    transition: none;
+  }
+
+  .sector:hover .sector-icon img {
+    transform: none;
+  }
+}
+
+.sector h3 {
+  margin: 16px 0 0;
+  color: #eef3f9;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.sector p {
+  margin: 8px 0 0;
+  color: #93a3ba;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.sector .sector-project {
+  margin-top: 14px;
+  color: color-mix(in srgb, var(--tone) 75%, white);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.sector-project span {
+  color: #7a90b0;
+  font-weight: 400;
+}
+
+/* ───────── Tarjeta "¿Tu giro no está aquí?" (esta sí es enlace) ───────── */
+.sector-more {
+  padding: 0;
+  border: 1px dashed rgb(63 184 245 / 45%);
+  background: rgb(10 90 200 / 8%);
+  box-shadow: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.sector-more:hover {
+  border-color: #3fb8f5;
+  background: rgb(10 90 200 / 16%);
+}
+
+.sector-more a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sector-more a:focus-visible {
+  outline: 2px solid #21d8f6;
+  outline-offset: 3px;
+}
+
+.sector-more-title {
+  color: #eef3f9;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.sector-more-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #3fb8f5;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sector-more-text svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  transition: transform 160ms ease;
+}
+
+.sector-more:hover .sector-more-text svg {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sector-more,
+  .sector-more-text svg {
+    transition: none;
+  }
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 1100px) {
+  .sectors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .sectors-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .sectors-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,11 @@
+/* Vitrina 3D de proyectos */
+.projects-showcase {
+  height: clamp(480px, 68svh, 680px);
+  overflow: hidden;
+  border-radius: 32px;
+}
+
+/* La palabra gigante de fondo del componente compite con los títulos de la página */
+.projects-showcase .book-showcase > div:first-child {
+  display: none;
+}

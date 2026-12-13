@@ -1,0 +1,65 @@
+/* ───────── Servicios (carrusel de tarjetas) ───────── */
+.services-section {
+  --pad-x: clamp(20px, 8vw, 160px);
+
+  padding: clamp(72px, 12vh, 128px) 0;
+  overflow: hidden;
+  color: #f5f8fc;
+  /* Fondo alterno */
+  background: #050b16;
+  border-top: 1px solid rgb(120 170 220 / 8%);
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.services-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 0 var(--pad-x);
+}
+
+.services-eyebrow {
+  margin: 0;
+  color: #3fb8f5;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.services-title {
+  max-width: 16ch;
+  /* Mismo estilo que "Una empresa chiapaneca con visión nacional" */
+  margin: 16px 0 0;
+  color: #eef3f9;
+  font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.services-description {
+  max-width: 36rem;
+  margin: 22px 0 0;
+  color: #a9b6c8;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
+}
+
+.services-slide {
+  flex: 0 0 min(320px, 78vw);
+}
+
+.services-slide > article {
+  width: 100%;
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 760px) {
+  .services-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

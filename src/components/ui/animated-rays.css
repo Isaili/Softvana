@@ -1,0 +1,20 @@
+/* Piezas que AnimatedRays (VengeanceUI) espera del proyecto y no incluye */
+.animated-rays {
+  /* Color de las franjas: el fondo del sitio, para que se vean como rayos de luz */
+  --stripe-color: #02060c;
+}
+
+.animate-aurora-bg {
+  animation: aurora-bg 60s linear infinite;
+}
+
+@keyframes aurora-bg {
+  from { background-position: 50% 50%, 50% 50%; }
+  to { background-position: 350% 50%, 350% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-bg {
+    animation: none;
+  }
+}

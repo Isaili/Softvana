@@ -1,0 +1,88 @@
+/* ───────── Sección de cifras ───────── */
+.stats-section {
+  position: relative;
+  padding: clamp(40px, 6vh, 64px) clamp(16px, 4vw, 64px);
+  color: #f5f8fc;
+  background: #02060c;
+  border-top: 1px solid rgb(120 170 220 / 8%);
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+/* ───────── Cifras ───────── */
+.stats-stage {
+  display: grid;
+  place-items: center;
+}
+
+/* Ancho de cada celda de StackedLogos (4 columnas) */
+.stats-section {
+  --stat-cell: min(240px, calc((100vw - 2 * clamp(16px, 4vw, 64px)) / 4));
+}
+
+/* El componente fija 32px de alto para logos: aquí caben cifra y etiqueta */
+.stats-section .stacked-logos__logo {
+  height: auto;
+}
+
+.stats-section .stacked-logos__item {
+  padding: 28px 12px;
+}
+
+.stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.stat-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  background: linear-gradient(135deg, #00c6ff, #00e5a0);
+  background-clip: text;
+  color: transparent;
+}
+
+.stat-label {
+  color: #7a90b0;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 900px) {
+  .stats-section .stacked-logos__item {
+    padding: 22px 4px;
+  }
+
+  .stat {
+    white-space: normal;
+  }
+
+  .stat-value {
+    font-size: 1.8rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+}
+
+/* Celular: cuatro columnas de ~90px no caben con la cifra a 1.8rem */
+@media (max-width: 560px) {
+  .stats-section .stacked-logos__item {
+    padding: 20px 2px;
+  }
+
+  .stat-value {
+    font-size: 1.2rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+}

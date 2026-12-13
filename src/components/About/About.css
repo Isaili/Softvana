@@ -1,0 +1,360 @@
+/* ───────── Sobre nosotros ───────── */
+.about-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 110px);
+  padding: clamp(64px, 10vh, 120px) clamp(20px, 8vw, 160px);
+  overflow: hidden;
+  isolation: isolate;
+  color: #f5f8fc;
+  /* Fondo alterno: separa visualmente de las secciones vecinas */
+  background: #050b16;
+  border-top: 1px solid rgb(120 170 220 / 8%);
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+/* Brillo suave detrás de la tarjeta */
+.about-section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse 40% 55% at 22% 50%, rgb(0 120 255 / 12%), transparent 70%);
+  content: '';
+  pointer-events: none;
+}
+
+.about-icon {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+/* ───────── Tarjeta de capacidades ───────── */
+.about-card {
+  /* Colores del radar (bklit lee estas variables) */
+  --border: rgb(90 160 230 / 38%);
+  --chart-label: #b9c6d8;
+  --chart-foreground-muted: #7a90b0;
+  --chart-background: #071425;
+
+  padding: clamp(24px, 2.6vw, 40px);
+  border: 1px solid rgb(40 170 255 / 55%);
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgb(12 28 46 / 85%), rgb(4 10 20 / 92%));
+  box-shadow:
+    0 0 0 1px rgb(80 200 255 / 10%) inset,
+    0 0 40px rgb(0 140 255 / 22%);
+  backdrop-filter: blur(10px);
+}
+
+.about-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  color: #eef4fb;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.about-card-title svg {
+  width: 26px;
+  height: 26px;
+  color: #19d4f2;
+}
+
+.capability-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 24px;
+  border-bottom: 1px solid rgb(120 170 220 / 14%);
+  list-style: none;
+}
+
+.capability {
+  --tone: #19d4f2;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--tone);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.capability svg {
+  width: 17px;
+  height: 17px;
+}
+
+.capability-cyan { --tone: #22c8ff; }
+.capability-violet { --tone: #a78bfa; }
+.capability-amber { --tone: #fbcf5a; }
+.capability-purple { --tone: #d58bff; }
+
+.about-radar {
+  margin-top: 8px;
+}
+
+.skills-radar-chart {
+  width: min(100%, 400px);
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+/* Pestañas: un tipo de solución a la vez */
+.skills-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.skills-tabs button {
+  --tone: #19d4f2;
+
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid rgb(120 170 220 / 22%);
+  border-radius: 999px;
+  background: transparent;
+  color: #a9b6c8;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.skills-tabs button:hover {
+  color: #e3edf7;
+}
+
+.skills-tabs button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--tone) 60%, transparent);
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: #f5f8fc;
+}
+
+.skills-tabs button:focus-visible {
+  outline: 2px solid #21d8f6;
+  outline-offset: 2px;
+}
+
+.skills-tab-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+/* ───────── Texto ───────── */
+.about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 20px;
+  border: 1px solid rgb(140 170 200 / 32%);
+  border-radius: 999px;
+  background: rgb(4 12 22 / 70%);
+  color: #e3edf7;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-eyebrow svg {
+  color: #19d4f2;
+}
+
+.about-content h2 {
+  margin: 22px 0 0;
+  color: #eef3f9;
+  font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.about-content h2 span {
+  background: linear-gradient(100deg, #0a8cff, #12d0f5);
+  background-clip: text;
+  color: transparent;
+}
+
+.about-content > p:not(.about-eyebrow) {
+  max-width: 34rem;
+  margin: 26px 0 0;
+  color: #a9b6c8;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
+}
+
+.about-content > p + p:not(.about-eyebrow) {
+  margin-top: 18px;
+}
+
+.about-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-highlights li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid rgb(40 200 230 / 30%);
+  border-radius: 999px;
+  background: rgb(6 22 32 / 70%);
+  color: #2ee6e0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ───────── Fundadores ───────── */
+.about-founders {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid rgb(120 170 220 / 14%);
+}
+
+.about-founders h3 {
+  margin: 0 0 18px;
+  color: #7a90b0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-founders ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.founder {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid rgb(120 170 220 / 16%);
+  border-radius: 20px;
+  background: rgb(8 18 30 / 60%);
+}
+
+.founder-avatar {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 2px #050b16,
+    0 0 0 4px rgb(25 212 242 / 70%);
+}
+
+.founder-initials {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #0a5cff, #12bfff);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.founder-info p {
+  margin: 0;
+}
+
+.founder-name {
+  color: #eef4fb;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.founder-role {
+  margin-top: 2px;
+  color: #19d4f2;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.founder-bio {
+  margin-top: 6px;
+  color: #a9b6c8;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.founder-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: #7fdcff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.founder-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.founder-link:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #21d8f6;
+  outline-offset: 3px;
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 980px) {
+  .about-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* En una columna el texto va primero y la tarjeta después */
+  .about-card {
+    order: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-founders ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

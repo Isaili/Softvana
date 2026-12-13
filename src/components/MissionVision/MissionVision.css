@@ -1,0 +1,170 @@
+/* ───────── Misión y Visión (editorial con línea de tiempo) ───────── */
+.mv-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(40px, 7vw, 120px);
+  padding: clamp(72px, 12vh, 128px) clamp(20px, 8vw, 160px);
+  overflow: hidden;
+  isolation: isolate;
+  color: #f5f8fc;
+  background: #02060c;
+  border-top: 1px solid rgb(120 170 220 / 8%);
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+/* Resplandor tenue detrás de la línea de tiempo */
+.mv-section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse 45% 60% at 72% 50%, rgb(0 120 255 / 9%), transparent 70%);
+  content: '';
+  pointer-events: none;
+}
+
+/* El título acompaña al lector mientras baja por los dos bloques */
+.mv-header {
+  position: sticky;
+  top: 120px;
+}
+
+.mv-eyebrow {
+  margin: 0;
+  color: #3fb8f5;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.mv-title {
+  /* Mismo estilo que "Una empresa chiapaneca con visión nacional" */
+  margin: 16px 0 0;
+  color: #eef3f9;
+  font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+.mv-title span {
+  display: block;
+  background: linear-gradient(135deg, #00c6ff, #00e5a0);
+  background-clip: text;
+  color: transparent;
+}
+
+/* ───────── Línea de tiempo ───────── */
+.mv-timeline {
+  position: relative;
+  display: grid;
+  gap: clamp(48px, 7vh, 72px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Línea vertical que une 01 y 02 */
+.mv-timeline::before {
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 27px;
+  width: 2px;
+  background: linear-gradient(to bottom, #2f7bff, #3fc6ea 55%, #45d39a);
+  content: '';
+  opacity: 0.55;
+}
+
+.mv-item {
+  --tone: #3b8cff;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: clamp(20px, 2.4vw, 36px);
+}
+
+.mv-item-green {
+  --tone: #45d39a;
+}
+
+.mv-number {
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  border-radius: 50%;
+  background: #02060c;
+  color: var(--tone);
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 0 0 6px #02060c,
+    0 0 24px color-mix(in srgb, var(--tone) 35%, transparent);
+}
+
+.mv-body {
+  padding-top: 10px;
+}
+
+.mv-body h3 {
+  margin: 0;
+  color: var(--tone);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.mv-text {
+  /* Mismo tamaño que los párrafos de "Sobre nosotros" */
+  max-width: 38rem;
+  margin: 14px 0 0;
+  color: #a9b6c8;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
+}
+
+/* Frase resaltada: blanca y un poco más gruesa, mismo tamaño */
+.mv-text-strong {
+  color: #eef3f9;
+  font-weight: 500;
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 900px) {
+  .mv-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mv-header {
+    position: static;
+  }
+
+  .mv-title span {
+    display: inline;
+  }
+}
+
+@media (max-width: 520px) {
+  .mv-item {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .mv-number {
+    width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .mv-timeline::before {
+    left: 21px;
+  }
+}

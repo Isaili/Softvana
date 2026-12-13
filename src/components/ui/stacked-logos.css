@@ -1,0 +1,59 @@
+/* Animación y brillo de StackedLogos (VengeanceUI no los incluye en el registro).
+   Cada celda apila sus elementos y los alterna: el actual sale hacia arriba
+   mientras el siguiente entra desde abajo. Pensado para 2 elementos por celda. */
+
+.stacked-logos__line {
+  background: rgb(40 130 210 / 28%);
+}
+
+.stacked-logos__item {
+  animation: stacked-logos-cycle calc(var(--duration) * 1s) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  animation-delay: calc(
+    var(--duration) * -1s * var(--i) / var(--items) + var(--index) * var(--stagger) * 1s
+  );
+}
+
+@keyframes stacked-logos-cycle {
+  0%,
+  44% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-35%);
+  }
+  50.01%,
+  94% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(35%);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* Pausa al pasar el mouse para poder leer con calma (contenido que rota solo) */
+.stacked-logos:hover .stacked-logos__item {
+  animation-play-state: paused;
+}
+
+.stacked-logos:hover .stacked-logos__glow,
+.stacked-logos:hover .stacked-logos__border-glow {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stacked-logos__item {
+    animation: none;
+  }
+
+  .stacked-logos__item:not(:first-child) {
+    visibility: hidden;
+  }
+}

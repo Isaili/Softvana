@@ -1,0 +1,64 @@
+/* ───────── Testimonios ───────── */
+.testimonials-section {
+  padding: clamp(72px, 12vh, 128px) clamp(20px, 8vw, 160px);
+  border-top: 1px solid rgb(120 170 220 / 8%);
+  color: #f5f8fc;
+  background: #02060c;
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.testimonials-header {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.testimonials-eyebrow {
+  margin: 0;
+  color: #3fb8f5;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.testimonials-title {
+  margin: 16px 0 0;
+  color: #eef3f9;
+  font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.testimonials-description {
+  max-width: 34rem;
+  margin: 22px auto 0;
+  color: #a9b6c8;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
+}
+
+/* Muro tipo masonry del componente VoiceTestimonials (VengeanceUI) */
+.testimonials-wall {
+  width: min(1180px, 100%);
+  margin: clamp(48px, 7vh, 72px) auto 0;
+}
+
+/* Las tarjetas conservan el diseño original de VoiceTestimonials.
+   Solo se quitan los márgenes por defecto del navegador (cargamos Tailwind sin su reset). */
+.testimonials-wall figure,
+.testimonials-wall blockquote {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.testimonials-wall figure {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.testimonials-wall blockquote {
+  margin-bottom: 0;
+}

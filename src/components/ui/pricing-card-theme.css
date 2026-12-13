@@ -1,0 +1,128 @@
+/* Tema compartido de PricingCard (VengeanceUI) para Servicios y Soluciones.
+   Se aplica con la clase .ps-theme en el contenedor directo de cada tarjeta. */
+.ps-theme {
+  /* Tokens que PricingCard lee para su borde, brillo y textura (modo oscuro) */
+  --ps-lit: #ffffff;
+  --ps-edge-top: rgb(255 255 255 / 6%);
+  --ps-edge-bottom: rgb(255 255 255 / 2.5%);
+  --ps-glow: 48%;
+  --ps-glow-soft: 17%;
+  --ps-dot: rgb(255 255 255 / 3%);
+  --ps-orb: rgb(255 255 255 / 2.5%);
+}
+
+/* Fondo de tarjeta acorde al azul del sitio (el original es gris neutro) */
+.ps-theme > article {
+  background: linear-gradient(180deg, #0f1c31, #0b1626);
+}
+
+/* Sin el reset de Tailwind: quitar subrayado del CTA y sangría de la lista */
+.ps-theme a {
+  text-decoration: none;
+}
+
+.ps-theme ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.ps-theme h3,
+.ps-theme p {
+  margin-bottom: 0;
+}
+
+/* La descripción absorbe el espacio sobrante: así el botón y "Incluye"
+   quedan a la misma altura en todas las tarjetas aunque el texto varíe */
+.ps-theme .pricing-card-description {
+  flex: 1 0 auto;
+}
+
+/* ───────── Ajustes UX de la tarjeta ───────── */
+/* Jerarquía: título más grande y descripción legible */
+.ps-theme .pricing-card-head {
+  height: auto;
+}
+
+.ps-theme .pricing-card-title {
+  margin-top: 22px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ps-theme .pricing-card-description {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Cuadro de color con el ícono del servicio */
+.ps-theme .pricing-card-icon.has-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+}
+
+.ps-theme .pricing-card-icon svg {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 35%));
+}
+
+/* El círculo decorativo no aporta significado */
+.ps-theme .pricing-card-orb {
+  display: none;
+}
+
+/* Prueba: proyecto real */
+.ps-theme .pricing-card-note {
+  margin: 14px 0 0;
+  color: color-mix(in oklab, var(--accent) 70%, white);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.ps-note-label {
+  color: #7a90b0;
+  font-weight: 400;
+}
+
+/* CTA al final, con el color de acento de cada servicio */
+.ps-theme .pricing-card-cta {
+  gap: 8px;
+  height: 44px;
+  margin-top: 28px;
+  border: 1px solid color-mix(in oklab, var(--accent) 50%, transparent);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
+  box-shadow: none;
+  color: #f5f8fc;
+  font-size: 15px;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.ps-theme .pricing-card-cta:hover {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 28%, transparent);
+  filter: none;
+}
+
+.ps-theme .pricing-card-cta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 160ms ease;
+}
+
+.ps-theme .pricing-card-cta:hover svg {
+  transform: translateX(3px);
+}
+
+/* Íconos de la lista con el color de acento de cada tarjeta */
+.ps-theme li > span[aria-hidden] {
+  color: color-mix(in oklab, var(--accent) 80%, white);
+}

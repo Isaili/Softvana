@@ -1,0 +1,80 @@
+/* ───────── Carrusel compartido (Servicios, Por qué elegirnos) ───────── */
+.carousel-controls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+
+.carousel-controls button {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid rgb(120 170 220 / 25%);
+  border-radius: 50%;
+  background: rgb(8 18 30 / 70%);
+  color: #e6eef8;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.carousel-controls button:hover:not(:disabled) {
+  border-color: #1ca7ff;
+  background: rgb(5 42 74 / 60%);
+}
+
+.carousel-controls button:focus-visible {
+  outline: 2px solid #21d8f6;
+  outline-offset: 3px;
+}
+
+.carousel-controls button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.carousel-controls svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Posición: "1–4 de 6" */
+.carousel-position {
+  align-self: center;
+  margin: 0 8px 0 0;
+  color: #eef3f9;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.carousel-position span {
+  color: #7a90b0;
+  font-weight: 400;
+}
+
+/* Pista horizontal con scroll-snap: también se desliza con el dedo o el trackpad.
+   --pad-x alinea la primera tarjeta con el contenido de la sección. */
+.carousel-track {
+  display: flex;
+  gap: clamp(16px, 2vw, 24px);
+  margin: clamp(40px, 6vh, 64px) 0 0;
+  padding: 8px var(--pad-x, 0) 24px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-padding-inline: var(--pad-x, 0);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track > li {
+  display: flex;
+  scroll-snap-align: start;
+}

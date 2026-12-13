@@ -1,0 +1,68 @@
+/* ───────── Soluciones integrales ───────── */
+.solutions-section {
+  padding: clamp(72px, 12vh, 128px) clamp(20px, 8vw, 160px);
+  border-top: 1px solid rgb(120 170 220 / 8%);
+  color: #f5f8fc;
+  /* Fondo alterno */
+  background: #050b16;
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.solutions-header {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.solutions-eyebrow {
+  margin: 0;
+  color: #3fb8f5;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.solutions-title {
+  margin: 16px 0 0;
+  color: #eef3f9;
+  font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.solutions-description {
+  max-width: 36rem;
+  margin: 22px auto 0;
+  color: #a9b6c8;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
+}
+
+/* Tres tarjetas a la vista: rejilla, no carrusel */
+.solutions-grid {
+  display: grid;
+  width: min(1180px, 100%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin: clamp(48px, 7vh, 72px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.solutions-grid > li {
+  display: flex;
+}
+
+.solutions-grid > li > article {
+  width: 100%;
+}
+
+@media (max-width: 980px) {
+  .solutions-grid {
+    max-width: 520px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
