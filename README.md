@@ -52,8 +52,16 @@ public/
 
 Los testimonios están en `src/components/Testimonials/testimonials.js`. **Solo se publican los que
 tengan `approved: true`**, es decir, los que cada cliente revisó y autorizó con sus palabras exactas.
-En desarrollo se ven también los borradores (con voces sintéticas provisionales que no se suben al
-repositorio) para revisar el diseño. No publicar testimonios ni voces que el cliente no haya dado.
+En desarrollo y en despliegues de prueba se ven también los borradores, con voces sintéticas
+provisionales, para revisar el diseño. El interruptor está en `.env`:
+
+```bash
+VITE_SHOW_DRAFT_TESTIMONIALS=true   # prueba: muestra borradores (con aviso "en revisión")
+VITE_SHOW_DRAFT_TESTIMONIALS=false  # producción: solo testimonios aprobados
+```
+
+**Antes de salir a producción ponerlo en `false`.** No publicar testimonios ni voces que el cliente
+no haya dado.
 
 ## Pendientes
 
